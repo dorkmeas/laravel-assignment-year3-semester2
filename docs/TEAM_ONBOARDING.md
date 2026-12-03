@@ -66,8 +66,8 @@ All members must complete the following requirements before or on the deadline:
 - [x] Create a GitHub account.
 - [x] Submit GitHub username to the Team Lead.
 - [x] Receive repository invitation.
-- [ ] Accept repository invitation.
-- [ ] Confirm access to the private repository.
+- [x] Accept repository invitation.
+- [x] Confirm access to the private repository.
 
 ### Member 3
 
