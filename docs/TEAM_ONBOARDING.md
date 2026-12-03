@@ -36,8 +36,8 @@ All members must complete the following requirements before or on the deadline:
 | No. | Full Name | GitHub Username | Invitation Status | Access Status |
 |---|---|---|---|---|
 | 1 | Dork Meas (Team Lead) | @DorkMeas | Completed | Active |
-| 2 | Socheat Hongly | Pending | Pending | Pending |
-| 3 | Hean Sophea | Pending | Pending | Pending |
+| 2 | Socheat Hongly | @socheathongly | Pending | Pending |
+| 3 | Hean Sophea | @heansophea | Pending | Pending |
 | 4 | Saram Soksan | Pending | Pending | Pending |
 
 > Replace the placeholder names and usernames with the actual information provided by each member.
@@ -61,28 +61,28 @@ All members must complete the following requirements before or on the deadline:
 ### Member 2
 
 **Full Name:** Socheat Hongly  
-**GitHub Username:** Pending
+**GitHub Username:** [@socheathongly](https://github.com/socheathongly)
 
-- [ ] Create a GitHub account.
-- [ ] Submit GitHub username to the Team Lead.
-- [ ] Receive repository invitation.
+- [x] Create a GitHub account.
+- [x] Submit GitHub username to the Team Lead.
+- [x] Receive repository invitation.
 - [ ] Accept repository invitation.
 - [ ] Confirm access to the private repository.
 
 ### Member 3
 
 **Full Name:** Hean Sophea  
-**GitHub Username:** Pending
+**GitHub Username:** [@heansophea](https://github.com/heansophea)
 
-- [ ] Create a GitHub account.
-- [ ] Submit GitHub username to the Team Lead.
-- [ ] Receive repository invitation.
+- [x] Create a GitHub account.
+- [x] Submit GitHub username to the Team Lead.
+- [x] Receive repository invitation.
 - [ ] Accept repository invitation.
 - [ ] Confirm access to the private repository.
 
 ### Member 4
 
-**Full Name:** Saram Soksan
+**Full Name:** Saram Soksan  
 **GitHub Username:** Pending
 
 - [ ] Create a GitHub account.
