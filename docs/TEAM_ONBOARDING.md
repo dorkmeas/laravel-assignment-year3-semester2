@@ -55,7 +55,7 @@ All members must complete the following requirements before or on the deadline:
 - [x] Project repository created.
 - [x] Private repository configured.
 - [ ] Collect GitHub usernames from all members.
-- [ ] Send repository invitations.
+- [x] Send repository invitations.
 - [ ] Verify that all eligible members have accepted their invitations.
 
 ### Member 2
