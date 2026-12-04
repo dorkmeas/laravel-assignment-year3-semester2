@@ -35,7 +35,7 @@ All members must complete the following requirements before or on the deadline:
 
 | No. | Full Name | GitHub Username | Invitation Status | Access Status |
 |---|---|---|---|---|
-| 1 | Dork Meas (Team Lead) | @DorkMeas | Completed | Active |
+| 1 | Dork Meas (Team Lead) | @dorkmeas | Completed | Active |
 | 2 | Socheat Hongly | @socheathongly | Completed | Active |
 | 3 | Hean Sophea | @heansophea | Completed | Active |
 | 4 | Saram Soksan | @soksansaram461-png | Completed | Active |
@@ -49,7 +49,7 @@ All members must complete the following requirements before or on the deadline:
 ### Member 1 — Team Lead
 
 **Name:** Dork Meas  
-**GitHub:** [@DorkMeas](https://github.com/DorkMeas)
+**GitHub:** [@dorkmeas](https://github.com/dorkmeas)
 
 - [x] GitHub account ready.
 - [x] Project repository created.
@@ -83,7 +83,7 @@ All members must complete the following requirements before or on the deadline:
 ### Member 4
 
 **Full Name:** Saram Soksan  
-**GitHub Username:** Pending
+**GitHub Username:** [@soksansaram461-png](https://github.com/soksansaram461-png)
 
 - [x] Create a GitHub account.
 - [x] Submit GitHub username to the Team Lead.
