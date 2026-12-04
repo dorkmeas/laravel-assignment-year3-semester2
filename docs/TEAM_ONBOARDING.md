@@ -24,8 +24,8 @@ All members must complete the following requirements before or on the deadline:
 - [x] Create a GitHub account.
 - [x] Submit their GitHub username to the Team Lead.
 - [x] Receive a repository invitation.
-- [ ] Accept the repository invitation.
-- [ ] Confirm access to the private repository.
+- [x] Accept the repository invitation.
+- [x] Confirm access to the private repository.
 
 **Important Notice:** Members who fail to complete the requirements or submit their information by the deadline will not be included in the team member list submitted to the instructor.
 
@@ -37,8 +37,8 @@ All members must complete the following requirements before or on the deadline:
 |---|---|---|---|---|
 | 1 | Dork Meas (Team Lead) | @DorkMeas | Completed | Active |
 | 2 | Socheat Hongly | @socheathongly | Completed | Active |
-| 3 | Hean Sophea | @heansophea | Pending | Pending |
-| 4 | Saram Soksan | @soksansaram461-png | Pending | Pending |
+| 3 | Hean Sophea | @heansophea | Completed | Active |
+| 4 | Saram Soksan | @soksansaram461-png | Completed | Active |
 
 > Replace the placeholder names and usernames with the actual information provided by each member.
 
@@ -56,7 +56,7 @@ All members must complete the following requirements before or on the deadline:
 - [x] Private repository configured.
 - [x] Collect GitHub usernames from all members.
 - [x] Send repository invitations.
-- [ ] Verify that all eligible members have accepted their invitations.
+- [x] Verify that all eligible members have accepted their invitations.
 
 ### Member 2
 
@@ -77,8 +77,8 @@ All members must complete the following requirements before or on the deadline:
 - [x] Create a GitHub account.
 - [x] Submit GitHub username to the Team Lead.
 - [x] Receive repository invitation.
-- [ ] Accept repository invitation.
-- [ ] Confirm access to the private repository.
+- [x] Accept repository invitation.
+- [x] Confirm access to the private repository.
 
 ### Member 4
 
@@ -88,8 +88,8 @@ All members must complete the following requirements before or on the deadline:
 - [x] Create a GitHub account.
 - [x] Submit GitHub username to the Team Lead.
 - [x] Receive repository invitation.
-- [ ] Accept repository invitation.
-- [ ] Confirm access to the private repository.
+- [x] Accept repository invitation.
+- [x] Confirm access to the private repository.
 
 ---
 
@@ -115,10 +115,10 @@ To accept the invitation:
 
 A team member is considered onboarded only when all the following requirements are completed:
 
-- [ ] GitHub account is ready.
-- [ ] GitHub username has been submitted.
-- [ ] Repository invitation has been accepted.
-- [ ] Private repository access has been verified.
+- [x] GitHub account is ready.
+- [x] GitHub username has been submitted.
+- [x] Repository invitation has been accepted.
+- [x] Private repository access has been verified.
 
 ---
 
