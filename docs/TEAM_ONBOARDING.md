@@ -21,9 +21,9 @@ All team members are responsible for completing their assigned tasks before the 
 
 All members must complete the following requirements before or on the deadline:
 
-- [ ] Create a GitHub account.
-- [ ] Submit their GitHub username to the Team Lead.
-- [ ] Receive a repository invitation.
+- [x] Create a GitHub account.
+- [x] Submit their GitHub username to the Team Lead.
+- [x] Receive a repository invitation.
 - [ ] Accept the repository invitation.
 - [ ] Confirm access to the private repository.
 
@@ -36,9 +36,9 @@ All members must complete the following requirements before or on the deadline:
 | No. | Full Name | GitHub Username | Invitation Status | Access Status |
 |---|---|---|---|---|
 | 1 | Dork Meas (Team Lead) | @DorkMeas | Completed | Active |
-| 2 | Socheat Hongly | @socheathongly | Pending | Pending |
+| 2 | Socheat Hongly | @socheathongly | Completed | Active |
 | 3 | Hean Sophea | @heansophea | Pending | Pending |
-| 4 | Saram Soksan | Pending | Pending | Pending |
+| 4 | Saram Soksan | @soksansaram461-png | Pending | Pending |
 
 > Replace the placeholder names and usernames with the actual information provided by each member.
 
@@ -54,7 +54,7 @@ All members must complete the following requirements before or on the deadline:
 - [x] GitHub account ready.
 - [x] Project repository created.
 - [x] Private repository configured.
-- [ ] Collect GitHub usernames from all members.
+- [x] Collect GitHub usernames from all members.
 - [x] Send repository invitations.
 - [ ] Verify that all eligible members have accepted their invitations.
 
@@ -85,9 +85,9 @@ All members must complete the following requirements before or on the deadline:
 **Full Name:** Saram Soksan  
 **GitHub Username:** Pending
 
-- [ ] Create a GitHub account.
-- [ ] Submit GitHub username to the Team Lead.
-- [ ] Receive repository invitation.
+- [x] Create a GitHub account.
+- [x] Submit GitHub username to the Team Lead.
+- [x] Receive repository invitation.
 - [ ] Accept repository invitation.
 - [ ] Confirm access to the private repository.
 
@@ -136,4 +136,4 @@ A team member is considered onboarded only when all the following requirements a
 ---
 
 **Document Maintained By:** Team Lead  
-**Last Updated:** December 3, 2026
+**Last Updated:** December 4, 2026
