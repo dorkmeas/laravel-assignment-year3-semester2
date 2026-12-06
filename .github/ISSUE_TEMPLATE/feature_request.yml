@@ -1,0 +1,67 @@
+name: ✨ Feature Request
+description: Suggest a new feature or improvement.
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest a feature to improve CampusDesk.
+        Please explain the purpose and expected benefits.
+
+  - type: input
+    id: feature
+    attributes:
+      label: Feature Name
+      placeholder: "Example: Ticket Search"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem does this feature solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe how the feature should work.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Related Module
+      options:
+        - Authentication
+        - Student Ticket Management
+        - Staff Management
+        - Admin Dashboard
+        - UI / Frontend
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information
+      description: Add examples, references, or screenshots.
+    validations:
+      required: false
