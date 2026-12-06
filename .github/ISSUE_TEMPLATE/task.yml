@@ -1,0 +1,86 @@
+name: 📋 Task
+description: Create a development or project task.
+title: "[TASK] "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Create a task for the CampusDesk project.
+        Clearly describe what needs to be completed.
+
+  - type: input
+    id: task_name
+    attributes:
+      label: Task Name
+      placeholder: "Example: Create Ticket Migration"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Task Description
+      description: Describe the work that needs to be done.
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements
+      description: List the expected requirements.
+      placeholder: |
+        - Create migration file.
+        - Add required database columns.
+        - Define relationships.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Project Setup
+        - Authentication
+        - Student Ticket Management
+        - Staff Management
+        - Admin Dashboard
+        - UI / Frontend
+        - Testing
+        - Documentation
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Low
+        - Medium
+        - High
+    validations:
+      required: true
+
+  - type: input
+    id: assignee
+    attributes:
+      label: Suggested Assignee
+      description: Enter the GitHub username of the responsible member.
+      placeholder: "@github-username"
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Define when this task is considered completed.
+      placeholder: |
+        - [ ] Implementation is completed.
+        - [ ] Code works correctly.
+        - [ ] Changes are tested.
+    validations:
+      required: true
