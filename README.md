@@ -1,4 +1,4 @@
-# CampusDesk - Campus Service Request & Ticketing System
+# Campus Service Request & Ticketing System
 
 Centralized bilingual (Khmer / English) campus service management platform built with **Laravel 13** (compatible with PHP 8.3+ / 8.4+), Blade, Tailwind CSS, and MySQL.
 
