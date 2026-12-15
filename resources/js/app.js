@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Mobile drawer
     const openBtn = document.getElementById('mobile-menu-open');
     const closeBtn = document.getElementById('mobile-menu-close');
     const drawer = document.getElementById('mobile-drawer');
@@ -27,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') closeDrawer();
     });
 
-    // Password visibility toggles
     document.querySelectorAll('[data-password-toggle]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const targetId = btn.getAttribute('data-password-toggle');
@@ -45,5 +43,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             btn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
         });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+
+    const applyTheme = (mode) => {
+        if (mode === 'dark') {
+            root.classList.add('dark');
+        } else {
+            root.classList.remove('dark');
+        }
+        try {
+            localStorage.setItem('theme', mode);
+        } catch (e) {}
+    };
+
+    themeToggle?.addEventListener('click', () => {
+        const next = root.classList.contains('dark') ? 'light' : 'dark';
+        applyTheme(next);
     });
 });

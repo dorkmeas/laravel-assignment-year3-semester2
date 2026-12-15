@@ -81,7 +81,6 @@ class UserController extends Controller
             'is_active' => ['sometimes', 'boolean'],
         ]);
 
-        // Prevent removing last active super admin
         if ($user->isSuperAdmin() && ($data['role'] !== UserRole::SuperAdmin->value || ! $request->boolean('is_active', true))) {
             $otherSuper = User::role(UserRole::SuperAdmin)->active()->where('id', '!=', $user->id)->exists();
             if (! $otherSuper) {
@@ -105,5 +104,27 @@ class UserController extends Controller
 
         return redirect()->route('superadmin.users.index')
             ->with('success', __('users.messages.updated'));
+    }
+
+    public function destroy(Request $request, User $user): RedirectResponse
+    {
+        if ($user->id === $request->user()->id) {
+            return back()->withErrors(['user' => __('users.errors.cannot_delete_self')]);
+        }
+
+        if ($user->isSuperAdmin()) {
+            $otherSuper = User::role(UserRole::SuperAdmin)->active()->where('id', '!=', $user->id)->exists();
+            if (! $otherSuper) {
+                return back()->withErrors(['user' => __('users.errors.last_super_admin')]);
+            }
+        }
+
+        $email = $user->email;
+        $user->delete();
+
+        $this->activity->log('user.deleted', $request->user(), null, $email);
+
+        return redirect()->route('superadmin.users.index')
+            ->with('success', __('users.messages.deleted'));
     }
 }

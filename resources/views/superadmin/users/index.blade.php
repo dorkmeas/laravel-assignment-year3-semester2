@@ -2,14 +2,6 @@
 
 @section('title', __('navigation.users'))
 
-@section('sidebar')
-    <a href="{{ route('superadmin.dashboard') }}" class="nav-link">{{ __('navigation.dashboard') }}</a>
-    <a href="{{ route('superadmin.users.index') }}" class="nav-link-active">{{ __('navigation.users') }}</a>
-    <a href="{{ route('superadmin.categories.index') }}" class="nav-link">{{ __('navigation.categories') }}</a>
-    <a href="{{ route('superadmin.reports.index') }}" class="nav-link">{{ __('navigation.reports') }}</a>
-    <a href="{{ route('admin.tickets.index') }}" class="nav-link">{{ __('navigation.tickets') }}</a>
-@endsection
-
 @section('content')
 <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
     <h1 class="page-title">{{ __('navigation.users') }}</h1>
@@ -31,10 +23,18 @@
             @foreach ($users as $u)
                 <tr>
                     <td class="font-medium">{{ $u->name }}</td>
-                    <td class="hidden sm:table-cell text-[#6e6e73]">{{ $u->email }}</td>
+                    <td class="hidden sm:table-cell text-muted">{{ $u->email }}</td>
                     <td>{{ $u->role?->label() }}</td>
                     <td>{{ $u->is_active ? 'Yes' : 'No' }}</td>
-                    <td><a href="{{ route('superadmin.users.edit', $u) }}" class="text-[#0071e3] hover:underline text-sm">Edit</a></td>
+                    <td class="whitespace-nowrap">
+                        <a href="{{ route('superadmin.users.edit', $u) }}" class="text-[#0071e3] hover:underline text-sm mr-3">Edit</a>
+                        <form method="POST" action="{{ route('superadmin.users.destroy', $u) }}" class="inline"
+                              onsubmit="return confirm('Delete {{ $u->name }}?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-red-600 hover:underline text-sm">Delete</button>
+                        </form>
+                    </td>
                 </tr>
             @endforeach
         </tbody>
