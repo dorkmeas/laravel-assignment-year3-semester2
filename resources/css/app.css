@@ -28,23 +28,20 @@
 }
 
 @layer components {
-    .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
-    }
     .btn-primary {
-        @apply btn bg-[#1d1d1f] text-white hover:bg-black focus-visible:ring-[#1d1d1f];
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-[#1d1d1f] text-white hover:bg-black focus-visible:ring-[#1d1d1f];
     }
     .btn-secondary {
-        @apply btn bg-white text-[#1d1d1f] border border-[#d2d2d7] hover:bg-[#f5f5f7] focus-visible:ring-[#86868b];
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-white text-[#1d1d1f] border border-[#d2d2d7] hover:bg-[#f5f5f7] focus-visible:ring-[#86868b];
     }
     .btn-accent {
-        @apply btn bg-[#0071e3] text-white hover:bg-[#0077ed] focus-visible:ring-[#0071e3];
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-[#0071e3] text-white hover:bg-[#0077ed] focus-visible:ring-[#0071e3];
     }
     .btn-danger {
-        @apply btn bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600;
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600;
     }
     .btn-ghost {
-        @apply btn text-[#6e6e73] hover:bg-black/5 hover:text-[#1d1d1f];
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none text-[#6e6e73] hover:bg-black/5 hover:text-[#1d1d1f];
     }
     .card {
         @apply bg-white rounded-2xl border border-[#e8e8ed] shadow-[0_2px_12px_rgba(0,0,0,0.04)];
@@ -59,7 +56,7 @@
         @apply w-full rounded-xl border border-[#d2d2d7] bg-white px-3.5 py-2.5 text-sm text-[#1d1d1f] placeholder:text-[#86868b] shadow-sm transition focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20;
     }
     .form-select {
-        @apply form-input;
+        @apply w-full rounded-xl border border-[#d2d2d7] bg-white px-3.5 py-2.5 text-sm text-[#1d1d1f] placeholder:text-[#86868b] shadow-sm transition focus:border-[#0071e3] focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20;
     }
     .badge {
         @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
@@ -68,10 +65,10 @@
         @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#a1a1a6] transition hover:bg-white/10 hover:text-white;
     }
     .nav-link-active {
-        @apply nav-link bg-white/15 text-white;
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white bg-white/15 transition hover:bg-white/10 hover:text-white;
     }
     .stat-card {
-        @apply card p-4 sm:p-5;
+        @apply bg-white rounded-2xl border border-[#e8e8ed] shadow-[0_2px_12px_rgba(0,0,0,0.04)] p-4 sm:p-5;
     }
     .stat-label {
         @apply text-sm text-[#6e6e73];
@@ -80,7 +77,7 @@
         @apply mt-1 text-2xl font-semibold tracking-tight text-[#1d1d1f];
     }
     .table-wrap {
-        @apply card overflow-hidden;
+        @apply bg-white rounded-2xl border border-[#e8e8ed] shadow-[0_2px_12px_rgba(0,0,0,0.04)] overflow-hidden;
     }
     .data-table {
         @apply min-w-full text-sm;
@@ -100,14 +97,11 @@
     .data-table tbody tr {
         @apply transition hover:bg-[#fafafa];
     }
-    .alert {
-        @apply mb-4 rounded-xl px-4 py-3 text-sm;
-    }
     .alert-success {
-        @apply alert bg-emerald-50 border border-emerald-200 text-emerald-800;
+        @apply mb-4 rounded-xl px-4 py-3 text-sm bg-emerald-50 border border-emerald-200 text-emerald-800;
     }
     .alert-error {
-        @apply alert bg-red-50 border border-red-200 text-red-800;
+        @apply mb-4 rounded-xl px-4 py-3 text-sm bg-red-50 border border-red-200 text-red-800;
     }
     .page-title {
         @apply text-2xl sm:text-3xl font-semibold tracking-tight text-[#1d1d1f];
