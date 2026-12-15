@@ -6,14 +6,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const openDrawer = () => {
         if (!drawer || !backdrop) return;
-        drawer.classList.remove('-translate-x-[120%]');
+        drawer.classList.remove('-translate-x-full');
         backdrop.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
     };
 
     const closeDrawer = () => {
         if (!drawer || !backdrop) return;
-        drawer.classList.add('-translate-x-[120%]');
+        drawer.classList.add('-translate-x-full');
         backdrop.classList.add('hidden');
         document.body.classList.remove('overflow-hidden');
     };

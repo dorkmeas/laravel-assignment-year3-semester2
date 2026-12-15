@@ -21,18 +21,18 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen antialiased bg-surface text-ink" lang="{{ app()->getLocale() }}">
-    <div class="min-h-screen @auth md:flex md:gap-4 md:p-4 @endauth">
+    <div class="min-h-screen flex">
         @auth
-        {{-- Desktop sidebar: floating card, aligned with content --}}
-        <aside class="hidden md:flex md:w-60 lg:w-64 md:flex-col md:sticky md:top-4 md:h-[calc(100vh-2rem)] shrink-0 rounded-2xl bg-sidebar text-sidebar-ink shadow-soft overflow-hidden border border-white/5">
-            <div class="px-5 h-[3.25rem] flex flex-col justify-center border-b border-white/10">
-                <a href="/" class="text-base font-semibold tracking-tight text-white leading-tight">CampusDesk</a>
+        {{-- Desktop sidebar: flush left/top/bottom, round only right corners --}}
+        <aside class="hidden md:flex md:w-60 lg:w-64 md:flex-col md:fixed md:inset-y-0 md:left-0 shrink-0 bg-sidebar text-sidebar-ink border-r border-sidebar-edge rounded-r-2xl overflow-hidden z-20">
+            <div class="px-5 h-[3.25rem] flex flex-col justify-center border-b border-sidebar-edge">
+                <a href="/" class="text-base font-semibold tracking-tight text-sidebar-ink leading-tight">CampusDesk</a>
                 <p class="text-[11px] text-sidebar-muted mt-0.5 leading-tight">{{ auth()->user()->role?->label() }}</p>
             </div>
             <nav class="flex-1 px-3 py-3 space-y-1 overflow-y-auto">
                 <x-sidebar-nav />
             </nav>
-            <div class="px-3 py-3 border-t border-white/10">
+            <div class="px-3 py-3 border-t border-sidebar-edge">
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="nav-link w-full text-left">
@@ -43,22 +43,22 @@
             </div>
         </aside>
 
-        {{-- Mobile drawer --}}
+        {{-- Mobile drawer: edge-to-edge (restored), theme-aware --}}
         <div id="mobile-backdrop" class="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm hidden md:hidden" aria-hidden="true"></div>
-        <aside id="mobile-drawer" class="fixed inset-y-0 left-0 z-50 m-3 w-[min(100%-1.5rem,18rem)] max-h-[calc(100vh-1.5rem)] rounded-2xl bg-sidebar text-sidebar-ink shadow-2xl -translate-x-[120%] transition-transform duration-300 ease-out md:hidden flex flex-col overflow-hidden border border-white/5">
-            <div class="px-5 h-[3.25rem] flex items-center justify-between border-b border-white/10">
+        <aside id="mobile-drawer" class="fixed inset-y-0 left-0 z-50 w-[min(100%,18rem)] bg-sidebar text-sidebar-ink shadow-2xl -translate-x-full transition-transform duration-300 ease-out md:hidden flex flex-col border-r border-sidebar-edge">
+            <div class="px-5 h-[3.25rem] flex items-center justify-between border-b border-sidebar-edge">
                 <div>
-                    <a href="/" class="text-base font-semibold tracking-tight text-white leading-tight">CampusDesk</a>
+                    <a href="/" class="text-base font-semibold tracking-tight text-sidebar-ink leading-tight">CampusDesk</a>
                     <p class="text-[11px] text-sidebar-muted leading-tight">{{ auth()->user()->role?->label() }}</p>
                 </div>
-                <button type="button" id="mobile-menu-close" class="p-2 rounded-xl text-sidebar-muted hover:bg-white/10 hover:text-white" aria-label="Close menu">
+                <button type="button" id="mobile-menu-close" class="p-2 rounded-xl text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-ink" aria-label="Close menu">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
             <nav class="flex-1 px-3 py-3 space-y-1 overflow-y-auto">
                 <x-sidebar-nav />
             </nav>
-            <div class="px-3 py-3 border-t border-white/10">
+            <div class="px-3 py-3 border-t border-sidebar-edge">
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="nav-link w-full text-left">
@@ -70,8 +70,8 @@
         </aside>
         @endauth
 
-        <div class="flex-1 flex flex-col min-w-0 @auth md:min-h-[calc(100vh-2rem)] md:rounded-2xl md:border md:border-edge md:bg-card md:shadow-soft md:overflow-hidden @endauth">
-            <header class="sticky top-0 z-30 bg-header/90 backdrop-blur-xl @auth md:rounded-t-2xl @endauth border-b border-edge">
+        <div class="flex-1 flex flex-col min-w-0 @auth md:pl-60 lg:pl-64 @endauth">
+            <header class="sticky top-0 z-30 bg-header/90 backdrop-blur-xl border-b border-edge">
                 <div class="px-4 sm:px-6 h-[3.25rem] flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         @auth
@@ -99,7 +99,7 @@
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-auto">
+            <main class="flex-1 p-4 sm:p-6 lg:p-8">
                 @if (session('success'))
                     <div class="alert-success" role="alert">{{ session('success') }}</div>
                 @endif
@@ -117,7 +117,6 @@
         </div>
     </div>
 
-    {{-- Image lightbox --}}
     <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Image preview">
         <div id="lightbox-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
         <button type="button" id="lightbox-close" class="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition" aria-label="Close">

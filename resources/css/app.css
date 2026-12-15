@@ -19,9 +19,12 @@
         --header: #ffffffcc;
         --card: #ffffff;
         --chip: #f5f5f7;
-        --sidebar: #1d1d1f;
-        --sidebar-ink: #ffffff;
-        --sidebar-muted: #a1a1a6;
+        --sidebar: #ffffff;
+        --sidebar-ink: #1d1d1f;
+        --sidebar-muted: #6e6e73;
+        --sidebar-edge: #e8e8ed;
+        --sidebar-hover: rgba(0, 0, 0, 0.05);
+        --sidebar-active: rgba(0, 0, 0, 0.08);
         --input-border: #d2d2d7;
         --brand: #1d1d1f;
         --brand-fg: #ffffff;
@@ -37,9 +40,12 @@
         --header: #161618cc;
         --card: #1c1c1e;
         --chip: #2c2c2e;
-        --sidebar: #111113;
+        --sidebar: #161618;
         --sidebar-ink: #f5f5f7;
         --sidebar-muted: #8e8e93;
+        --sidebar-edge: #2c2c2e;
+        --sidebar-hover: rgba(255, 255, 255, 0.08);
+        --sidebar-active: rgba(255, 255, 255, 0.12);
         --input-border: #3a3a3c;
         --brand: #f5f5f7;
         --brand-fg: #1d1d1f;
@@ -77,6 +83,9 @@
     .bg-card { background-color: var(--card); }
     .bg-chip { background-color: var(--chip); }
     .bg-sidebar { background-color: var(--sidebar); }
+    .border-sidebar-edge { border-color: var(--sidebar-edge); }
+    .hover\:bg-sidebar-hover:hover { background-color: var(--sidebar-hover); }
+    .hover\:text-sidebar-ink:hover { color: var(--sidebar-ink); }
     .bg-brand { background-color: var(--brand); }
     .bg-ink { background-color: var(--ink); }
 
@@ -184,17 +193,18 @@
         color: var(--sidebar-muted);
     }
     .nav-link:hover {
-        background-color: rgba(255, 255, 255, 0.1);
-        color: #fff;
+        background-color: var(--sidebar-hover);
+        color: var(--sidebar-ink);
     }
 
     .nav-link-active {
-        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition text-white;
-        background-color: rgba(255, 255, 255, 0.15);
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition;
+        background-color: var(--sidebar-active);
+        color: var(--sidebar-ink);
     }
     .nav-link-active:hover {
-        background-color: rgba(255, 255, 255, 0.12);
-        color: #fff;
+        background-color: var(--sidebar-active);
+        color: var(--sidebar-ink);
     }
 
     .stat-card {
