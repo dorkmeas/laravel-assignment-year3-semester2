@@ -1,5 +1,4 @@
 # CampusDesk - Project Rules & Contribution Guidelines
-# CampusDesk - ច្បាប់ និងគោលការណ៍ណែនាំសម្រាប់ការចូលរួមអភិវឌ្ឍគម្រោង
 
 Welcome to CampusDesk! This document defines the rules, standards, responsibilities, and collaboration procedures that every project member must follow.
 
@@ -359,7 +358,7 @@ By participating in the CampusDesk project, every member acknowledges that they 
 **Project:** CampusDesk  
 **Project Title:** Campus Service Request & Ticketing System  
 **Repository:** [laravel-assignment-year3-semester2](https://github.com/dorkmeas/laravel-assignment-year3-semester2)  
-**Team Size:** 4 Members  
+**Team Size:** 5 Members  
 
 **Document:** CONTRIBUTING.md  
 **Applies To:** All Project Members  
