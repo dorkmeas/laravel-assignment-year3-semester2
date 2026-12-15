@@ -56,7 +56,7 @@
     <h2 class="section-title mb-3">{{ __('tickets.issue_photos') }}</h2>
     <div class="flex flex-wrap gap-3">
         @foreach ($ticket->issueAttachments as $att)
-            <a href="{{ route('attachments.show', $att) }}" target="_blank" class="block w-28 h-28 rounded-xl overflow-hidden border border-edge bg-chip">
+            <a href="{{ route('attachments.show', $att) }}" data-lightbox="{{ route('attachments.show', $att) }}" class="block w-28 h-28 rounded-xl overflow-hidden border border-edge bg-chip">
                 <img src="{{ route('attachments.show', $att) }}" alt="" class="w-full h-full object-cover">
             </a>
         @endforeach
@@ -69,7 +69,7 @@
     <h2 class="section-title mb-3">{{ __('tickets.evidence') }}</h2>
     <div class="flex flex-wrap gap-3">
         @foreach ($ticket->resolutionAttachments as $att)
-            <a href="{{ route('attachments.show', $att) }}" target="_blank" class="block w-28 h-28 rounded-xl overflow-hidden border border-edge bg-chip">
+            <a href="{{ route('attachments.show', $att) }}" data-lightbox="{{ route('attachments.show', $att) }}" class="block w-28 h-28 rounded-xl overflow-hidden border border-edge bg-chip">
                 <img src="{{ route('attachments.show', $att) }}" alt="" class="w-full h-full object-cover">
             </a>
         @endforeach

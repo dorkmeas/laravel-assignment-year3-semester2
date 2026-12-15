@@ -27,7 +27,7 @@
         <h2 class="section-title mb-3">{{ __('tickets.issue_photos') }}</h2>
         <div class="flex flex-wrap gap-3">
             @foreach ($ticket->issueAttachments as $a)
-                <a href="{{ route('attachments.show', $a) }}" target="_blank" class="block w-24 h-24 rounded-xl overflow-hidden border border-edge">
+                <a href="{{ route('attachments.show', $a) }}" data-lightbox="{{ route('attachments.show', $a) }}" class="block w-24 h-24 rounded-xl overflow-hidden border border-edge">
                     <img src="{{ route('attachments.show', $a) }}" alt="" class="w-full h-full object-cover">
                 </a>
             @endforeach
