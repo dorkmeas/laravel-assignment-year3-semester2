@@ -2,7 +2,7 @@
 
 > **Project:** CampusDesk — Campus Service Request & Ticketing System  
 > **Repository:** [laravel-assignment-year3-semester2](https://github.com/dorkmeas/laravel-assignment-year3-semester2)  
-> **Team Size:** 4 Members  
+> **Team Size:** 5 Members  
 > **Deadline:** December 4, 2026
 
 ---
@@ -39,6 +39,7 @@ All members must complete the following requirements before or on the deadline:
 | 2 | Socheat Hongly | @socheathongly | Completed | Active |
 | 3 | Hean Sophea | @heansophea | Completed | Active |
 | 4 | Saram Soksan | @soksansaram461-png | Completed | Active |
+| 5 | Meas Chhorpum | @measchhorpum-code | Completed | Active |
 
 > Replace the placeholder names and usernames with the actual information provided by each member.
 
@@ -91,6 +92,17 @@ All members must complete the following requirements before or on the deadline:
 - [x] Accept repository invitation.
 - [x] Confirm access to the private repository.
 
+### Member 5
+
+**Full Name:** Meas Chhorpum  
+**GitHub Username:** [@measchhorpum-code](https://github.com/measchhorpum-code)
+
+- [x] Create a GitHub account.
+- [x] Submit GitHub username to the Team Lead.
+- [x] Receive repository invitation.
+- [x] Accept repository invitation.
+- [x] Confirm access to the private repository.
+
 ---
 
 ## 5. Repository Access Instructions
@@ -136,4 +148,4 @@ A team member is considered onboarded only when all the following requirements a
 ---
 
 **Document Maintained By:** Team Lead  
-**Last Updated:** December 4, 2026
+**Last Updated:** December 15, 2026
