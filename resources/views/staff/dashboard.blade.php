@@ -38,13 +38,13 @@
         <tbody>
             @forelse ($tickets as $t)
                 <tr>
-                    <td><a href="{{ route('staff.tickets.show', $t) }}" class="font-medium text-[#0071e3] hover:underline">{{ $t->ticket_number }}</a></td>
-                    <td class="max-w-[10rem] truncate">{{ $t->title }}</td>
+                    <td><a href="{{ route('staff.tickets.show', $t) }}" class="font-medium text-link hover:underline">{{ $t->ticket_number }}</a></td>
+                    <td class="max-w-40 truncate">{{ $t->title }}</td>
                     <td class="hidden sm:table-cell">{{ $t->location }}</td>
                     <td><span class="badge {{ $t->status->badgeClass() }}">{{ $t->status->label() }}</span></td>
                 </tr>
             @empty
-                <tr><td colspan="4" class="px-4 py-8 text-center text-[#6e6e73]">No assigned tickets.</td></tr>
+                <tr><td colspan="4" class="px-4 py-8 text-center text-muted">No assigned tickets.</td></tr>
             @endforelse
         </tbody>
     </table>

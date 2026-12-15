@@ -19,7 +19,7 @@
 </div>
 
 <form method="GET" class="mb-5 flex flex-wrap gap-2">
-    <input type="search" name="q" value="{{ request('q') }}" placeholder="Search..." class="form-input w-full sm:w-auto sm:min-w-[12rem]">
+    <input type="search" name="q" value="{{ request('q') }}" placeholder="Search..." class="form-input w-full sm:w-auto sm:min-w-48">
     <select name="status" class="form-select w-full sm:w-auto">
         <option value="">All statuses</option>
         @foreach (\App\Enums\TicketStatus::cases() as $st)
@@ -43,14 +43,14 @@
         <tbody>
             @forelse ($tickets as $t)
                 <tr>
-                    <td><a href="{{ route('admin.tickets.show', $t) }}" class="font-medium text-[#0071e3] hover:underline">{{ $t->ticket_number }}</a></td>
-                    <td class="max-w-[10rem] truncate">{{ $t->title }}</td>
+                    <td><a href="{{ route('admin.tickets.show', $t) }}" class="font-medium text-link hover:underline">{{ $t->ticket_number }}</a></td>
+                    <td class="max-w-40 truncate">{{ $t->title }}</td>
                     <td class="hidden md:table-cell">{{ $t->student?->name }}</td>
                     <td><span class="badge {{ $t->status->badgeClass() }}">{{ $t->status->label() }}</span></td>
-                    <td class="hidden sm:table-cell text-[#6e6e73] whitespace-nowrap">{{ $t->created_at?->format('Y-m-d') }}</td>
+                    <td class="hidden sm:table-cell text-muted whitespace-nowrap">{{ $t->created_at?->format('Y-m-d') }}</td>
                 </tr>
             @empty
-                <tr><td colspan="5" class="px-4 py-8 text-center text-[#6e6e73]">No tickets found.</td></tr>
+                <tr><td colspan="5" class="px-4 py-8 text-center text-muted">No tickets found.</td></tr>
             @endforelse
         </tbody>
     </table>

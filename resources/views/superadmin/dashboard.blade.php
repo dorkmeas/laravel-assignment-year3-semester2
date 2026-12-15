@@ -44,7 +44,7 @@
         <h2 class="section-title mb-4">Monthly trends</h2>
         <ul class="text-sm space-y-2">
             @foreach ($trends['labels'] as $i => $label)
-                <li class="flex justify-between"><span class="text-[#6e6e73]">{{ $label }}</span><span class="font-medium">{{ $trends['data'][$i] }}</span></li>
+                <li class="flex justify-between"><span class="text-muted">{{ $label }}</span><span class="font-medium">{{ $trends['data'][$i] }}</span></li>
             @endforeach
         </ul>
     </div>
@@ -52,7 +52,7 @@
         <h2 class="section-title mb-4">Staff performance</h2>
         <ul class="text-sm space-y-2">
             @foreach ($staffPerf as $s)
-                <li class="text-[#1d1d1f]">{{ $s->name }} <span class="text-[#6e6e73]">— assigned {{ $s->assigned_count }}, resolved {{ $s->resolved_count }}, pending {{ $s->pending_count }}</span></li>
+                <li class="text-ink">{{ $s->name }} <span class="text-muted">— assigned {{ $s->assigned_count }}, resolved {{ $s->resolved_count }}, pending {{ $s->pending_count }}</span></li>
             @endforeach
         </ul>
     </div>

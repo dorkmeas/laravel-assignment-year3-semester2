@@ -54,7 +54,7 @@
         </select>
     </div>
     <label class="inline-flex items-center gap-2 text-sm text-muted">
-        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $user->is_active)) class="rounded-md border-[#d2d2d7]">
+        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $user->is_active)) class="rounded-md border-input-border">
         Active
     </label>
     <div class="flex flex-wrap gap-3">

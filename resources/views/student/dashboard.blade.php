@@ -57,11 +57,11 @@
             @forelse ($tickets as $ticket)
                 <tr>
                     <td>
-                        <a href="{{ route('student.tickets.show', $ticket) }}" class="font-medium text-[#0071e3] hover:underline">
+                        <a href="{{ route('student.tickets.show', $ticket) }}" class="font-medium text-link hover:underline">
                             {{ $ticket->ticket_number }}
                         </a>
                     </td>
-                    <td class="max-w-[12rem] sm:max-w-none truncate">{{ $ticket->title }}</td>
+                    <td class="max-w-48 sm:max-w-none truncate">{{ $ticket->title }}</td>
                     <td class="hidden sm:table-cell">{{ $ticket->category?->localizedName() }}</td>
                     <td>
                         <span class="badge {{ $ticket->status->badgeClass() }}">{{ $ticket->status->label() }}</span>
@@ -69,7 +69,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4" class="px-4 py-8 text-center text-[#6e6e73]">{{ __('tickets.no_tickets') ?? 'No tickets yet.' }}</td>
+                    <td colspan="4" class="px-4 py-8 text-center text-muted">{{ __('tickets.no_tickets') ?? 'No tickets yet.' }}</td>
                 </tr>
             @endforelse
         </tbody>

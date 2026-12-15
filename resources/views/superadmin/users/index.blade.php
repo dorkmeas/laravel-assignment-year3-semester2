@@ -27,7 +27,7 @@
                     <td>{{ $u->role?->label() }}</td>
                     <td>{{ $u->is_active ? 'Yes' : 'No' }}</td>
                     <td class="whitespace-nowrap">
-                        <a href="{{ route('superadmin.users.edit', $u) }}" class="text-[#0071e3] hover:underline text-sm mr-3">Edit</a>
+                        <a href="{{ route('superadmin.users.edit', $u) }}" class="text-link hover:underline text-sm mr-3">Edit</a>
                         <form method="POST" action="{{ route('superadmin.users.destroy', $u) }}" class="inline"
                               onsubmit="return confirm('Delete {{ $u->name }}?');">
                             @csrf

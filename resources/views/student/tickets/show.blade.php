@@ -20,7 +20,7 @@
 @section('content')
 <div class="mb-6 flex flex-wrap items-start justify-between gap-3">
     <div>
-        <p class="text-sm text-[#6e6e73] mb-1">{{ $ticket->ticket_number }}</p>
+        <p class="text-sm text-muted mb-1">{{ $ticket->ticket_number }}</p>
         <h1 class="page-title">{{ $ticket->title }}</h1>
     </div>
     <span class="badge {{ $ticket->status->badgeClass() }} text-sm px-3 py-1">{{ $ticket->status->label() }}</span>
@@ -29,25 +29,25 @@
 <div class="card card-body mb-6">
     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
         <div>
-            <dt class="text-[#6e6e73]">{{ __('tickets.category') }}</dt>
+            <dt class="text-muted">{{ __('tickets.category') }}</dt>
             <dd class="font-medium mt-0.5">{{ $ticket->category?->localizedName() }}</dd>
         </div>
         <div>
-            <dt class="text-[#6e6e73]">{{ __('tickets.location') }}</dt>
+            <dt class="text-muted">{{ __('tickets.location') }}</dt>
             <dd class="font-medium mt-0.5">{{ $ticket->location }}</dd>
         </div>
         <div>
-            <dt class="text-[#6e6e73]">Submitted</dt>
+            <dt class="text-muted">Submitted</dt>
             <dd class="font-medium mt-0.5">{{ optional($ticket->submitted_at)->format('Y-m-d H:i') }}</dd>
         </div>
         <div>
-            <dt class="text-[#6e6e73]">Staff</dt>
+            <dt class="text-muted">Staff</dt>
             <dd class="font-medium mt-0.5">{{ $ticket->assignee?->name ?? '—' }}</dd>
         </div>
     </dl>
-    <div class="mt-5 pt-5 border-t border-[#f0f0f5] text-sm">
-        <p class="text-[#6e6e73] mb-1.5">{{ __('tickets.description') }}</p>
-        <p class="whitespace-pre-wrap text-[#1d1d1f]">{{ $ticket->description }}</p>
+    <div class="mt-5 pt-5 border-t border-edge text-sm">
+        <p class="text-muted mb-1.5">{{ __('tickets.description') }}</p>
+        <p class="whitespace-pre-wrap text-ink">{{ $ticket->description }}</p>
     </div>
 </div>
 
@@ -56,7 +56,7 @@
     <h2 class="section-title mb-3">{{ __('tickets.issue_photos') }}</h2>
     <div class="flex flex-wrap gap-3">
         @foreach ($ticket->issueAttachments as $att)
-            <a href="{{ route('attachments.show', $att) }}" target="_blank" class="block w-28 h-28 rounded-xl overflow-hidden border border-[#e8e8ed] bg-[#f5f5f7]">
+            <a href="{{ route('attachments.show', $att) }}" target="_blank" class="block w-28 h-28 rounded-xl overflow-hidden border border-edge bg-chip">
                 <img src="{{ route('attachments.show', $att) }}" alt="" class="w-full h-full object-cover">
             </a>
         @endforeach
@@ -69,7 +69,7 @@
     <h2 class="section-title mb-3">{{ __('tickets.evidence') }}</h2>
     <div class="flex flex-wrap gap-3">
         @foreach ($ticket->resolutionAttachments as $att)
-            <a href="{{ route('attachments.show', $att) }}" target="_blank" class="block w-28 h-28 rounded-xl overflow-hidden border border-[#e8e8ed] bg-[#f5f5f7]">
+            <a href="{{ route('attachments.show', $att) }}" target="_blank" class="block w-28 h-28 rounded-xl overflow-hidden border border-edge bg-chip">
                 <img src="{{ route('attachments.show', $att) }}" alt="" class="w-full h-full object-cover">
             </a>
         @endforeach
@@ -81,14 +81,14 @@
     <h2 class="section-title mb-4">{{ __('tickets.history') }}</h2>
     <ol class="space-y-4 text-sm">
         @foreach ($ticket->statusHistories as $h)
-            <li class="flex gap-3 border-l-2 border-[#e8e8ed] pl-4">
+            <li class="flex gap-3 border-l-2 border-edge pl-4">
                 <div>
-                    <p class="font-medium text-[#1d1d1f]">
+                    <p class="font-medium text-ink">
                         {{ $h->previous_status?->label() ?? '—' }} → {{ $h->new_status->label() }}
                     </p>
-                    <p class="text-[#6e6e73] mt-0.5">{{ $h->changer?->name }} · {{ $h->created_at?->format('Y-m-d H:i') }}</p>
+                    <p class="text-muted mt-0.5">{{ $h->changer?->name }} · {{ $h->created_at?->format('Y-m-d H:i') }}</p>
                     @if ($h->note)
-                        <p class="mt-1 text-[#1d1d1f]">{{ $h->note }}</p>
+                        <p class="mt-1 text-ink">{{ $h->note }}</p>
                     @endif
                 </div>
             </li>

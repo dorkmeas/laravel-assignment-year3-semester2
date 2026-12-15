@@ -59,6 +59,14 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {}
     };
 
+    // Normalize stored preference on load (script in head already applied class)
+    try {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'light') {
+            applyTheme(stored);
+        }
+    } catch (e) {}
+
     themeToggle?.addEventListener('click', () => {
         const next = root.classList.contains('dark') ? 'light' : 'dark';
         applyTheme(next);

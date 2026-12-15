@@ -35,7 +35,7 @@
         <div class="card card-body flex flex-wrap items-center justify-between gap-3">
             <div>
                 <p class="font-medium">{{ $c->name_en }} · {{ $c->name_km }}</p>
-                <p class="text-sm text-[#6e6e73]">{{ $c->is_active ? 'Active' : 'Inactive' }}</p>
+                <p class="text-sm text-muted">{{ $c->is_active ? 'Active' : 'Inactive' }}</p>
             </div>
             <form method="POST" action="{{ route('superadmin.categories.update', $c) }}" class="flex flex-wrap items-center gap-2">
                 @csrf

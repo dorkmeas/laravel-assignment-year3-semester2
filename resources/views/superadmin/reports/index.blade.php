@@ -42,7 +42,7 @@
     <h2 class="section-title mb-4">{{ __('reports.by_status') }}</h2>
     <ul class="text-sm space-y-2">
         @foreach ($summary['by_status'] as $st => $cnt)
-            <li class="flex justify-between"><span class="text-[#6e6e73]">{{ $st }}</span><span class="font-medium">{{ $cnt }}</span></li>
+            <li class="flex justify-between"><span class="text-muted">{{ $st }}</span><span class="font-medium">{{ $cnt }}</span></li>
         @endforeach
     </ul>
 </div>

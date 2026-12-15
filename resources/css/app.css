@@ -8,200 +8,295 @@
 
 @theme {
     --font-sans: 'Inter', 'Noto Sans Khmer', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --color-surface: #f5f5f7;
-    --color-ink: #1d1d1f;
-    --color-muted: #6e6e73;
-    --color-edge: #e8e8ed;
-    --color-header: #ffffff;
-    --color-card: #ffffff;
-    --color-chip: #f5f5f7;
-    --color-sidebar: #1d1d1f;
-    --color-sidebar-ink: #ffffff;
-    --color-sidebar-muted: #a1a1a6;
-    --color-input-border: #d2d2d7;
 }
 
 @layer base {
-    .dark {
-        --color-surface: #0c0c0e;
-        --color-ink: #f5f5f7;
-        --color-muted: #a1a1a6;
-        --color-edge: #2c2c2e;
-        --color-header: #161618;
-        --color-card: #1c1c1e;
-        --color-chip: #2c2c2e;
-        --color-sidebar: #111113;
-        --color-sidebar-ink: #f5f5f7;
-        --color-sidebar-muted: #8e8e93;
-        --color-input-border: #3a3a3c;
+    :root {
+        --surface: #f5f5f7;
+        --ink: #1d1d1f;
+        --muted: #6e6e73;
+        --edge: #e8e8ed;
+        --header: #ffffffcc;
+        --card: #ffffff;
+        --chip: #f5f5f7;
+        --sidebar: #1d1d1f;
+        --sidebar-ink: #ffffff;
+        --sidebar-muted: #a1a1a6;
+        --input-border: #d2d2d7;
+        --brand: #1d1d1f;
+        --brand-fg: #ffffff;
+        --link: #0071e3;
+        --focus: #0071e3;
     }
+
+    .dark {
+        --surface: #0b0b0d;
+        --ink: #f5f5f7;
+        --muted: #a1a1a6;
+        --edge: #2c2c2e;
+        --header: #161618cc;
+        --card: #1c1c1e;
+        --chip: #2c2c2e;
+        --sidebar: #111113;
+        --sidebar-ink: #f5f5f7;
+        --sidebar-muted: #8e8e93;
+        --input-border: #3a3a3c;
+        --brand: #f5f5f7;
+        --brand-fg: #1d1d1f;
+        --link: #64b5ff;
+        --focus: #64b5ff;
+    }
+
     html {
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
+
     body {
         font-family: 'Inter', 'Noto Sans Khmer', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-        background-color: var(--color-surface);
-        color: var(--color-ink);
+        background-color: var(--surface);
+        color: var(--ink);
     }
+
     [lang='km'] body,
     .font-khmer {
         font-family: 'Noto Sans Khmer', 'Inter', ui-sans-serif, system-ui, sans-serif;
     }
-    input, select, textarea, button {
+
+    input,
+    select,
+    textarea,
+    button {
         font-family: inherit;
     }
 }
 
 @layer components {
-    .bg-surface { background-color: var(--color-surface); }
-    .bg-header { background-color: var(--color-header); }
-    .bg-card { background-color: var(--color-card); }
-    .bg-chip { background-color: var(--color-chip); }
-    .bg-sidebar { background-color: var(--color-sidebar); }
-    .bg-ink { background-color: var(--color-ink); }
-    .bg-card { background-color: var(--color-card); }
-    .text-ink { color: var(--color-ink); }
-    .text-muted { color: var(--color-muted); }
-    .text-sidebar-ink { color: var(--color-sidebar-ink); }
-    .text-sidebar-muted { color: var(--color-sidebar-muted); }
-    .border-edge { border-color: var(--color-edge); }
+    .bg-surface { background-color: var(--surface); }
+    .bg-header { background-color: var(--header); }
+    .bg-card { background-color: var(--card); }
+    .bg-chip { background-color: var(--chip); }
+    .bg-sidebar { background-color: var(--sidebar); }
+    .bg-brand { background-color: var(--brand); }
+    .bg-ink { background-color: var(--ink); }
+
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--muted); }
+    .text-brand-fg { color: var(--brand-fg); }
+    .text-sidebar-ink { color: var(--sidebar-ink); }
+    .text-sidebar-muted { color: var(--sidebar-muted); }
+    .text-link { color: var(--link); }
+
+    .border-edge { border-color: var(--edge); }
+    .border-input-border { border-color: var(--input-border); }
 
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-[#1d1d1f] text-white hover:bg-black focus-visible:ring-[#1d1d1f] dark:bg-white dark:text-[#1d1d1f] dark:hover:bg-[#e8e8ed];
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+        background-color: var(--brand);
+        color: var(--brand-fg);
     }
+    .btn-primary:hover {
+        filter: brightness(1.08);
+    }
+    .btn-primary:focus-visible {
+        --tw-ring-color: var(--focus);
+    }
+
     .btn-secondary {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none border focus-visible:ring-[#86868b];
-        background-color: var(--color-card);
-        color: var(--color-ink);
-        border-color: var(--color-input-border);
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none border;
+        background-color: var(--card);
+        color: var(--ink);
+        border-color: var(--input-border);
     }
     .btn-secondary:hover {
-        background-color: var(--color-chip);
+        background-color: var(--chip);
     }
+
     .btn-accent {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-[#0071e3] text-white hover:bg-[#0077ed] focus-visible:ring-[#0071e3];
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none text-white;
+        background-color: #0071e3;
     }
+    .btn-accent:hover {
+        background-color: #0077ed;
+    }
+    .dark .btn-accent {
+        background-color: #0a84ff;
+    }
+    .dark .btn-accent:hover {
+        background-color: #409cff;
+    }
+
     .btn-danger {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600;
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none bg-red-600 text-white hover:bg-red-700;
     }
+
     .btn-ghost {
         @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:pointer-events-none;
-        color: var(--color-muted);
+        color: var(--muted);
     }
     .btn-ghost:hover {
-        background-color: color-mix(in srgb, var(--color-ink) 5%, transparent);
-        color: var(--color-ink);
+        background-color: color-mix(in srgb, var(--ink) 6%, transparent);
+        color: var(--ink);
     }
+
     .card {
         @apply rounded-2xl border shadow-[0_2px_12px_rgba(0,0,0,0.04)];
-        background-color: var(--color-card);
-        border-color: var(--color-edge);
+        background-color: var(--card);
+        border-color: var(--edge);
     }
+    .dark .card {
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
     .card-body {
         @apply p-5 sm:p-6;
     }
+
     .form-label {
         @apply block text-sm font-medium mb-1.5;
-        color: var(--color-ink);
+        color: var(--ink);
     }
-    .form-input {
-        @apply w-full rounded-xl border px-3.5 py-2.5 text-sm shadow-sm transition focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 focus:border-[#0071e3];
-        background-color: var(--color-card);
-        color: var(--color-ink);
-        border-color: var(--color-input-border);
+
+    .form-input,
+    .form-select {
+        @apply w-full rounded-xl border px-3.5 py-2.5 text-sm shadow-sm transition focus:outline-none focus:ring-2;
+        background-color: var(--card);
+        color: var(--ink);
+        border-color: var(--input-border);
     }
     .form-input::placeholder {
-        color: var(--color-muted);
+        color: var(--muted);
     }
-    .form-select {
-        @apply w-full rounded-xl border px-3.5 py-2.5 text-sm shadow-sm transition focus:outline-none focus:ring-2 focus:ring-[#0071e3]/20 focus:border-[#0071e3];
-        background-color: var(--color-card);
-        color: var(--color-ink);
-        border-color: var(--color-input-border);
+    .form-input:focus,
+    .form-select:focus {
+        border-color: var(--focus);
+        --tw-ring-color: color-mix(in srgb, var(--focus) 25%, transparent);
     }
+
     .badge {
         @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
     }
+
     .nav-link {
         @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition;
-        color: var(--color-sidebar-muted);
+        color: var(--sidebar-muted);
     }
     .nav-link:hover {
         background-color: rgba(255, 255, 255, 0.1);
         color: #fff;
     }
+
     .nav-link-active {
         @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition text-white;
         background-color: rgba(255, 255, 255, 0.15);
     }
     .nav-link-active:hover {
-        background-color: rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.12);
         color: #fff;
     }
+
     .stat-card {
-        @apply rounded-2xl border shadow-[0_2px_12px_rgba(0,0,0,0.04)] p-4 sm:p-5;
-        background-color: var(--color-card);
-        border-color: var(--color-edge);
+        @apply rounded-2xl border p-4 sm:p-5;
+        background-color: var(--card);
+        border-color: var(--edge);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
+    .dark .stat-card {
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
     .stat-label {
         @apply text-sm;
-        color: var(--color-muted);
+        color: var(--muted);
     }
     .stat-value {
         @apply mt-1 text-2xl font-semibold tracking-tight;
-        color: var(--color-ink);
+        color: var(--ink);
     }
+
     .table-wrap {
-        @apply rounded-2xl border shadow-[0_2px_12px_rgba(0,0,0,0.04)] overflow-hidden;
-        background-color: var(--color-card);
-        border-color: var(--color-edge);
+        @apply rounded-2xl border overflow-hidden;
+        background-color: var(--card);
+        border-color: var(--edge);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
+    .dark .table-wrap {
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
     .data-table {
         @apply min-w-full text-sm;
     }
     .data-table thead {
         @apply text-left;
-        background-color: var(--color-chip);
-        color: var(--color-muted);
+        background-color: var(--chip);
+        color: var(--muted);
     }
     .data-table th {
         @apply px-4 py-3 font-medium whitespace-nowrap;
     }
     .data-table tbody {
         @apply divide-y;
-        border-color: var(--color-edge);
     }
     .data-table tbody tr {
-        border-color: var(--color-edge);
+        border-color: var(--edge);
     }
     .data-table td {
         @apply px-4 py-3;
-        color: var(--color-ink);
-        border-color: var(--color-edge);
+        color: var(--ink);
+        border-color: var(--edge);
     }
     .data-table tbody tr:hover {
-        background-color: color-mix(in srgb, var(--color-chip) 70%, transparent);
+        background-color: color-mix(in srgb, var(--chip) 80%, transparent);
     }
+
     .alert-success {
-        @apply mb-4 rounded-xl px-4 py-3 text-sm bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200;
+        @apply mb-4 rounded-xl px-4 py-3 text-sm border;
+        background-color: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #065f46;
     }
+    .dark .alert-success {
+        background-color: rgba(6, 78, 59, 0.35);
+        border-color: #065f46;
+        color: #a7f3d0;
+    }
+
     .alert-error {
-        @apply mb-4 rounded-xl px-4 py-3 text-sm bg-red-50 border border-red-200 text-red-800 dark:bg-red-950/40 dark:border-red-800 dark:text-red-200;
+        @apply mb-4 rounded-xl px-4 py-3 text-sm border;
+        background-color: #fef2f2;
+        border-color: #fecaca;
+        color: #991b1b;
     }
+    .dark .alert-error {
+        background-color: rgba(127, 29, 29, 0.35);
+        border-color: #991b1b;
+        color: #fecaca;
+    }
+
     .page-title {
         @apply text-2xl sm:text-3xl font-semibold tracking-tight;
-        color: var(--color-ink);
+        color: var(--ink);
     }
     .section-title {
         @apply text-lg font-semibold;
-        color: var(--color-ink);
+        color: var(--ink);
     }
+
     .password-toggle {
         @apply absolute inset-y-0 right-0 flex items-center pr-3 transition cursor-pointer;
-        color: var(--color-muted);
+        color: var(--muted);
     }
     .password-toggle:hover {
-        color: var(--color-ink);
+        color: var(--ink);
+    }
+
+    .theme-toggle {
+        @apply p-2 rounded-xl transition;
+        color: var(--muted);
+    }
+    .theme-toggle:hover {
+        background-color: color-mix(in srgb, var(--ink) 6%, transparent);
+        color: var(--ink);
     }
 }

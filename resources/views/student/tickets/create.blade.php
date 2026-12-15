@@ -49,9 +49,9 @@
         <textarea id="description" name="description" rows="5" required maxlength="5000" class="form-input">{{ old('description') }}</textarea>
     </div>
     <div>
-        <label class="form-label" for="images">{{ __('tickets.issue_photos') }} <span class="font-normal text-[#6e6e73]">(JPG/PNG/WEBP, max 5MB)</span></label>
+        <label class="form-label" for="images">{{ __('tickets.issue_photos') }} <span class="font-normal text-muted">(JPG/PNG/WEBP, max 5MB)</span></label>
         <input id="images" type="file" name="images[]" accept="image/jpeg,image/png,image/webp" multiple
-               class="block w-full text-sm text-[#6e6e73] file:mr-4 file:rounded-xl file:border-0 file:bg-[#f5f5f7] file:px-4 file:py-2 file:text-sm file:font-medium file:text-[#1d1d1f] hover:file:bg-[#e8e8ed]">
+               class="block w-full text-sm text-muted file:mr-4 file:rounded-xl file:border-0 file:bg-chip file:px-4 file:py-2 file:text-sm file:font-medium file:text-ink hover:file:bg-[#e8e8ed]">
     </div>
     <div class="flex flex-wrap gap-3 pt-2">
         <button type="submit" class="btn-primary">{{ __('tickets.submit') }}</button>

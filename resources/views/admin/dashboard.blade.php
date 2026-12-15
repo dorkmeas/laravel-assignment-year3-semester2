@@ -38,8 +38,8 @@
         <tbody>
             @foreach ($recent as $t)
                 <tr>
-                    <td><a href="{{ route('admin.tickets.show', $t) }}" class="font-medium text-[#0071e3] hover:underline">{{ $t->ticket_number }}</a></td>
-                    <td class="max-w-[10rem] sm:max-w-none truncate">{{ $t->title }}</td>
+                    <td><a href="{{ route('admin.tickets.show', $t) }}" class="font-medium text-link hover:underline">{{ $t->ticket_number }}</a></td>
+                    <td class="max-w-40 sm:max-w-none truncate">{{ $t->title }}</td>
                     <td class="hidden sm:table-cell">{{ $t->student?->name }}</td>
                     <td><span class="badge {{ $t->status->badgeClass() }}">{{ $t->status->label() }}</span></td>
                 </tr>

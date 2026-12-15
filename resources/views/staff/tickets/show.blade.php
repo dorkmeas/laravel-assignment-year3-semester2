@@ -15,11 +15,11 @@
 
 @section('content')
 <div class="card card-body mb-6">
-    <p class="text-sm text-[#6e6e73]">{{ $ticket->ticket_number }}</p>
+    <p class="text-sm text-muted">{{ $ticket->ticket_number }}</p>
     <h1 class="page-title mt-1">{{ $ticket->title }}</h1>
     <span class="badge {{ $ticket->status->badgeClass() }} mt-3">{{ $ticket->status->label() }}</span>
     <p class="mt-4 whitespace-pre-wrap text-sm">{{ $ticket->description }}</p>
-    <p class="mt-3 text-sm text-[#6e6e73]">{{ __('tickets.location') }}: {{ $ticket->location }}</p>
+    <p class="mt-3 text-sm text-muted">{{ __('tickets.location') }}: {{ $ticket->location }}</p>
 </div>
 
 @if ($ticket->issueAttachments->count())
@@ -27,7 +27,7 @@
         <h2 class="section-title mb-3">{{ __('tickets.issue_photos') }}</h2>
         <div class="flex flex-wrap gap-3">
             @foreach ($ticket->issueAttachments as $a)
-                <a href="{{ route('attachments.show', $a) }}" target="_blank" class="block w-24 h-24 rounded-xl overflow-hidden border border-[#e8e8ed]">
+                <a href="{{ route('attachments.show', $a) }}" target="_blank" class="block w-24 h-24 rounded-xl overflow-hidden border border-edge">
                     <img src="{{ route('attachments.show', $a) }}" alt="" class="w-full h-full object-cover">
                 </a>
             @endforeach
@@ -52,7 +52,7 @@
         <div>
             <label class="form-label" for="evidence">{{ __('tickets.evidence') }}</label>
             <input id="evidence" type="file" name="evidence[]" accept="image/*" multiple
-                   class="block w-full text-sm text-[#6e6e73] file:mr-4 file:rounded-xl file:border-0 file:bg-[#f5f5f7] file:px-4 file:py-2 file:text-sm file:font-medium file:text-[#1d1d1f]">
+                   class="block w-full text-sm text-muted file:mr-4 file:rounded-xl file:border-0 file:bg-chip file:px-4 file:py-2 file:text-sm file:font-medium file:text-ink">
         </div>
         <button type="submit" class="btn-primary bg-emerald-600 hover:bg-emerald-700 focus-visible:ring-emerald-600">Mark Resolved</button>
     </form>
@@ -64,10 +64,10 @@
         @foreach ($ticket->statusHistories as $h)
             <div>
                 <p class="font-medium">{{ $h->previous_status?->label() ?? '—' }} → {{ $h->new_status->label() }}
-                    <span class="font-normal text-[#6e6e73]"> · {{ $h->changer?->name }} · {{ $h->created_at?->format('Y-m-d H:i') }}</span>
+                    <span class="font-normal text-muted"> · {{ $h->changer?->name }} · {{ $h->created_at?->format('Y-m-d H:i') }}</span>
                 </p>
                 @if ($h->note)
-                    <p class="text-[#6e6e73] mt-0.5">{{ $h->note }}</p>
+                    <p class="text-muted mt-0.5">{{ $h->note }}</p>
                 @endif
             </div>
         @endforeach
